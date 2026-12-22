@@ -1,0 +1,579 @@
+/* ==========================================================================
+   BloomTN Homepage Editorial Scenes (01–09)
+   ========================================================================== */
+
+/* Scene 01 — Fullscreen Asymmetric Hero with WebGL2 Contour Backdrop */
+.hero-scene {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-h) + 2rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-webgl-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.hero-petals-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  z-index: 2;
+}
+
+.hero-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(3.15rem, 6.6vw, 5.9rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.hero-heading em {
+  font-style: italic;
+  color: var(--text-accent);
+  font-weight: 500;
+}
+
+.hero-desc {
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 48ch;
+  margin: 0;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding-top: 0.4rem;
+}
+
+.hero-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  max-width: 46ch;
+}
+
+/* Pointer-based 3D Tilt Showcase */
+.hero-visual-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.hero-tilt-card {
+  position: relative;
+  width: min(100%, 490px);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  background-color: var(--bg-subtle);
+  box-shadow: var(--shadow-lg);
+  transition: box-shadow 220ms var(--ease-soft);
+}
+
+.hero-tilt-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-tilt-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(28, 20, 22, 0.56) 0%,
+    rgba(28, 20, 22, 0.08) 42%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.hero-tilt-caption {
+  position: absolute;
+  left: 1.35rem;
+  right: 1.35rem;
+  bottom: 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-ivory);
+  transform: translateZ(26px);
+}
+
+.hero-tilt-caption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.hero-tilt-caption span {
+  font-size: var(--fs-xs);
+  color: rgba(247, 243, 235, 0.8);
+}
+
+/* Scene Generic */
+.editorial-section {
+  padding-block: var(--section-py);
+  position: relative;
+}
+
+.editorial-section.alt {
+  background-color: var(--bg-elevated);
+}
+
+.editorial-section.tint {
+  background-color: var(--bg-tint);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.75rem);
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.75rem);
+}
+
+/* Scene 02 — Brand Story */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .story-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+}
+
+.story-image {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.story-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.story-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  font-style: italic;
+  line-height: 1.32;
+  color: var(--text-primary);
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.story-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.story-metric-value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 500;
+  color: var(--text-accent);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.story-metric-label {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+/* Scene 03 — Horizontal Flower Garden Showcase */
+.garden-track-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding-inline: var(--gutter);
+  padding-bottom: 1rem;
+}
+
+.garden-track-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.garden-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+}
+
+.garden-card {
+  width: clamp(248px, 24vw, 320px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.garden-card-img {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.garden-card:hover .garden-card-img img {
+  transform: scale(1.05);
+}
+
+.garden-card-index {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.garden-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.garden-card-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Scene 04 — Asymmetric Ready-Made Bouquets */
+.bouquet-editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 3.5vw, 3.25rem);
+}
+
+@media (min-width: 768px) {
+  .bouquet-editorial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1120px) {
+  .bouquet-editorial-grid {
+    grid-template-columns: 1.15fr 0.85fr 1fr;
+    align-items: start;
+  }
+
+  .bouquet-editorial-grid .bouquet-editorial-item:nth-child(2) {
+    margin-top: 3.5rem;
+  }
+}
+
+.bouquet-editorial-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bouquet-editorial-img {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.bouquet-editorial-item:hover .bouquet-editorial-img img {
+  transform: scale(1.04);
+}
+
+.bouquet-editorial-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bouquet-editorial-meta h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.bouquet-price {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bouquet-editorial-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+/* Scene 05 — Studio Intro Split */
+.studio-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .studio-intro-grid {
+    grid-template-columns: 0.88fr 1.12fr;
+  }
+}
+
+.studio-intro-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.studio-dimensions {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.studio-dimensions li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.studio-dimensions strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  min-width: 132px;
+}
+
+.studio-preview-box {
+  height: clamp(380px, 50vw, 560px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-page);
+}
+
+/* Scene 06 — Local Florists Showcase */
+.florist-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .florist-showcase-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.florist-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.florist-card-img {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.florist-card:hover .florist-card-img img {
+  transform: scale(1.04);
+}
+
+.florist-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Scene 07 — How BloomTN Works (3 Stages) */
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  border-top: 1px solid var(--border-hairline);
+  padding-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.step-num {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 4vw, 3.85rem);
+  font-weight: 500;
+  color: var(--text-accent);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-item h3 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.step-item p {
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* Scene 08 — Testimonials Horizontal Carousel */
+.testimonials-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(290px, 420px);
+  gap: 2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.75rem;
+}
+
+.testimonials-track::-webkit-scrollbar {
+  display: none;
+}
+
+.testimonial-card {
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.testimonial-card blockquote {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.testimonial-author strong {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.testimonial-author span {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+/* Scene 09 — Final CTA */
+.final-cta-section {
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  text-align: center;
+  background-color: var(--bg-tint);
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.final-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}

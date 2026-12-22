@@ -1,0 +1,1230 @@
+/* ==========================================================================
+   BloomTN Inner Pages Styles: Flower Garden, Flower Detail, Bouquets,
+   Florists, Checkout, Account, Wishlist, Search, Info Pages, 404
+   ========================================================================== */
+
+.page-hero {
+  padding-top: calc(var(--header-h) + clamp(2.75rem, 5vw, 4.5rem));
+  padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.page-hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.page-body {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+/* Filter & Toolbar Bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.48rem 0.9rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: all var(--t-fast) var(--ease-editorial);
+}
+
+.filter-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background-color: var(--color-rose);
+  border-color: var(--color-rose);
+  color: var(--color-white);
+}
+
+.filter-controls-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  width: 100%;
+}
+
+/* Flower Garden Grid (12 Flowers) */
+.garden-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 3.5vw, 3rem);
+}
+
+@media (min-width: 640px) {
+  .garden-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .garden-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.garden-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.garden-panel-img {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.garden-panel:hover .garden-panel-img img {
+  transform: scale(1.04);
+}
+
+.swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+/* Flower Detail PDP */
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .pdp-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.pdp-image {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+}
+
+@media (min-width: 960px) {
+  .pdp-image {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+}
+
+.pdp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.color-choice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: all var(--t-fast) var(--ease-editorial);
+}
+
+.color-choice-btn.active {
+  border-color: var(--color-rose);
+  background-color: var(--bg-tint);
+  color: var(--text-accent);
+}
+
+/* Bouquet Catalog Grid */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 3vw, 2.75rem);
+}
+
+@media (min-width: 640px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .catalog-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.product-card-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.product-card:hover .product-card-media img {
+  transform: scale(1.04);
+}
+
+.product-card-wish {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #292725;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(41, 39, 37, 0.08);
+  transition: transform var(--t-fast) var(--ease-editorial), color var(--t-fast);
+}
+
+.product-card-wish:hover {
+  transform: scale(1.05);
+}
+
+.product-card-wish.active {
+  color: var(--color-rose);
+}
+
+.product-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.product-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.product-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
+  margin-top: auto;
+}
+
+/* Florists Directory & Schematic Map */
+.florist-map-box {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .florist-map-box {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+  }
+}
+
+.schematic-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, var(--color-sage-soft) 0%, var(--bg-page) 60%, var(--bg-tint) 100%);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.map-pin-btn {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-rose);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.map-pin-label {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-xs);
+}
+
+.demo-notice {
+  padding: 0.9rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border-accent);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.florist-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .florist-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1120px) {
+  .florist-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.florist-dir-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.florist-dir-img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.florist-dir-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+/* Multi-Step Checkout */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .checkout-grid {
+    grid-template-columns: 1.35fr 0.65fr;
+  }
+}
+
+.checkout-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .checkout-steps {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.checkout-step-tab {
+  padding: 0.6rem 0.5rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.checkout-step-tab.active {
+  background-color: var(--color-rose);
+  border-color: var(--color-rose);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.checkout-step-tab.done {
+  border-color: var(--color-sage);
+  color: var(--text-primary);
+}
+
+.surface-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Info, FAQ & Legal Prose */
+.prose-wrap {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.prose-wrap h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  margin: 0.5rem 0 0;
+}
+
+.prose-wrap p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.faq-list {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  text-align: left;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.faq-answer {
+  padding: 0 0 1.25rem;
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+/* Account & Saved Designs */
+.saved-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .saved-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.empty-state {
+  padding: 4rem 1.5rem;
+  text-align: center;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* 404 */
+.notfound-wrap {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.25rem;
+  padding-top: var(--header-h);
+}
+
+/* ==========================================================================
+   Google Maps Quota Banner (Non-Blocking Case A Notice)
+   ========================================================================== */
+.gmp-quota-banner {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background-color: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+  color: #78350f;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.gmp-quota-banner a {
+  font-weight: 600;
+  text-decoration: underline;
+  color: #451a03;
+}
+
+.gmp-quota-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  color: #78350f;
+  border-radius: 4px;
+}
+
+.gmp-quota-dismiss:hover {
+  background-color: rgba(120, 53, 15, 0.08);
+}
+
+/* ==========================================================================
+   Tamil Nadu Interactive Florist Map (Pure Custom CSS)
+   ========================================================================== */
+@keyframes tn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tn-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.spin {
+  animation: tn-spin 0.9s linear infinite;
+}
+
+.tn-map-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 1024px) {
+  .tn-map-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.tn-search-form {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.tn-search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.tn-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.tn-search-input {
+  padding-left: 2.35rem !important;
+  width: 100%;
+}
+
+.tn-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tn-view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background-color: var(--bg-page);
+}
+
+.tn-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all var(--t-fast) var(--ease-editorial);
+}
+
+.tn-view-btn.active {
+  background-color: var(--color-rose);
+  color: var(--color-white);
+}
+
+.tn-mobile-filter-trigger {
+  display: inline-flex;
+}
+
+@media (min-width: 1120px) {
+  .tn-mobile-filter-trigger {
+    display: none;
+  }
+}
+
+/* 3-Panel Responsive Workspace */
+.tn-map-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (min-width: 1120px) {
+  .tn-map-workspace {
+    grid-template-columns: 270px minmax(0, 1fr) 290px;
+  }
+}
+
+/* Left Sidebar / Mobile Collapsible Drawer */
+.tn-map-sidebar {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.tn-map-sidebar.is-open {
+  display: flex;
+}
+
+@media (min-width: 1120px) {
+  .tn-map-sidebar {
+    display: flex;
+  }
+}
+
+.tn-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tn-sidebar-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.tn-sidebar-close {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+@media (min-width: 1120px) {
+  .tn-sidebar-close {
+    display: none;
+  }
+}
+
+.tn-filter-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+}
+
+.tn-check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-xs);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.tn-sidebar-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-hairline);
+  flex: 1;
+}
+
+.tn-results-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tn-pin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tn-pin-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.65rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-page);
+  text-align: left;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.tn-pin-list-item:hover {
+  border-color: var(--border-strong);
+}
+
+.tn-pin-list-item.active {
+  border-color: var(--color-rose);
+  background-color: var(--bg-tint);
+}
+
+.tn-pin-item-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.tn-pin-item-icon--approved {
+  background-color: #713d4c;
+}
+
+.tn-pin-item-icon--pending {
+  background-color: #b87a2b;
+}
+
+.tn-pin-item-icon--discovered {
+  background-color: #697b68;
+}
+
+.tn-pin-item-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.tn-pin-item-copy strong {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tn-pin-item-copy small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Center Google Map Container (explicit height to avoid 0x0 collapse) */
+.tn-map-center {
+  min-height: 460px;
+  height: 100%;
+  display: flex;
+}
+
+@media (min-width: 1120px) {
+  .tn-map-center {
+    min-height: 620px;
+  }
+}
+
+.tn-map-canvas-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-tint);
+}
+
+@media (min-width: 1120px) {
+  .tn-map-canvas-shell {
+    min-height: 620px;
+  }
+}
+
+.tn-map-overlay-actions {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tn-map-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #292725;
+  border: 1px solid rgba(41, 39, 37, 0.14);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tn-map-chip-btn:hover {
+  background-color: #ffffff;
+}
+
+.tn-map-legend {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #292725;
+  border: 1px solid rgba(41, 39, 37, 0.12);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tn-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tn-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.tn-legend-dot--approved {
+  background-color: #713d4c;
+}
+
+.tn-legend-dot--pending {
+  background-color: #b87a2b;
+}
+
+.tn-legend-dot--discovered {
+  background-color: #697b68;
+}
+
+.tn-map-status-note {
+  position: absolute;
+  bottom: 2.9rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  max-width: 420px;
+  z-index: 5;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-xs);
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 11px;
+}
+
+/* Custom AdvancedMarker visuals */
+.tn-district-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.tn-district-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #713d4c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.tn-district-label {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #292725;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+
+.tn-shop-marker {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+.tn-shop-marker:hover,
+.tn-shop-marker.is-selected {
+  transform: scale(1.22);
+}
+
+.tn-shop-marker--approved {
+  background-color: #713d4c;
+  width: 34px;
+  height: 34px;
+}
+
+.tn-shop-marker--pending {
+  background-color: #b87a2b;
+}
+
+.tn-shop-marker--discovered {
+  background-color: #697b68;
+}
+
+.tn-user-marker {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tn-user-marker-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: #2563eb;
+  animation: tn-pulse 1.8s ease-out infinite;
+}
+
+.tn-user-marker-dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Right / Bottom Selected Shop Info Card */
+.tn-shop-info-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.tn-shop-info-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.tn-shop-info-photo {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-tint);
+}
+
+.tn-shop-info-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tn-shop-info-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.25rem;
+  flex: 1;
+}
+
+.tn-shop-info-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.tn-shop-info-actions .btn {
+  justify-content: center;
+  width: 100%;
+}
+
+.tn-shop-info-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.75rem 1.35rem;
+  height: 100%;
+  min-height: 220px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Status Badges */
+.tn-status-badge {
+  display: inline-block;
+  width: fit-content;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.52rem;
+  border-radius: 3px;
+}
+
+.tn-badge--approved {
+  background-color: rgba(113, 61, 76, 0.12);
+  color: #713d4c;
+}
+
+.tn-badge--pending {
+  background-color: rgba(184, 122, 43, 0.15);
+  color: #8c5a18;
+}
+
+.tn-badge--discovered {
+  background-color: rgba(105, 123, 104, 0.16);
+  color: #465745;
+}
+
+.tn-badge--demo {
+  background-color: var(--bg-tint);
+  color: var(--text-secondary);
+}
+
+/* Fallback 38-District Explorer (when API key is not configured yet) */
+.tn-map-fallback {
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, var(--color-sage-soft) 0%, var(--bg-elevated) 55%, var(--bg-tint) 100%);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.tn-map-fallback-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tn-district-regions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.15rem;
+}
+
+.tn-region-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tn-region-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.tn-region-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tn-district-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  overflow: hidden;
+  transition: border-color var(--t-fast);
+}
+
+.tn-district-tile.active {
+  border-color: var(--color-rose);
+  background-color: var(--bg-tint);
+}
+
+.tn-district-tile-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.65rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.tn-district-ext {
+  padding: 0.42rem 0.55rem;
+  color: var(--text-muted);
+  border-left: 1px solid var(--border-hairline);
+  display: inline-flex;
+  align-items: center;
+}
+
+.tn-district-ext:hover {
+  color: var(--color-rose);
+}
+

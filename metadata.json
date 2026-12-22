@@ -1,0 +1,8 @@
+{
+  "name": "BloomTN — Flowers, Feelings & Deliveries",
+  "description": "Luxury multi-vendor bouquet marketplace and interactive 3D Bouquet Studio for Coimbatore and Tamil Nadu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

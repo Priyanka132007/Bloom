@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BloomTN — Redirecting</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var search = window.location.search;
+        var hash = window.location.hash;
+        if (!hash) {
+          var base = path.split('/').slice(0, -1).join('/') || '';
+          var route = path.replace(base, '');
+          window.location.replace(base + '/' + search + '#' + (route || '/'));
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

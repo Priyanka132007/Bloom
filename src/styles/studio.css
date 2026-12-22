@@ -1,0 +1,469 @@
+/* ==========================================================================
+   BloomTN Immersive 5D Bouquet Studio & Cinematic Bouquet Review
+   Desktop: Left Controls | Center 3D Viewport | Right Summary
+   Mobile: 3D Top | Controls Below | Sticky Bottom Price Summary
+   ========================================================================== */
+
+.studio-page {
+  padding-top: var(--header-h);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+}
+
+.studio-topbar {
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  padding: 1rem var(--gutter);
+}
+
+.studio-topbar-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.studio-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.studio-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (min-width: 1120px) {
+  .studio-workspace {
+    grid-template-columns: 340px minmax(0, 1fr) 310px;
+    min-height: calc(100vh - var(--header-h) - 82px);
+  }
+}
+
+.studio-workspace.showcase-mode {
+  grid-template-columns: 1fr;
+}
+
+/* Center 3D Canvas Stage (Ordered first on mobile!) */
+.studio-viewport-pane {
+  order: 1;
+  position: relative;
+  height: clamp(390px, 56vh, 520px);
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-page);
+}
+
+@media (min-width: 1120px) {
+  .studio-viewport-pane {
+    order: 2;
+    height: auto;
+    min-height: 680px;
+    border-bottom: 0;
+    border-inline: 1px solid var(--border-hairline);
+  }
+}
+
+.studio-workspace.showcase-mode .studio-viewport-pane {
+  height: calc(100vh - var(--header-h) - 82px);
+  min-height: 540px;
+  border-inline: 0;
+}
+
+.canvas3d-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  transition: background-color 320ms var(--ease-soft);
+}
+
+.canvas3d-hud-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.canvas3d-hud-left,
+.canvas3d-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.canvas3d-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.7rem;
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(41, 39, 37, 0.14);
+  color: #292725;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-xs);
+}
+
+.canvas3d-hint {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.canvas3d-dock {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(94%, 760px);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.canvas3d-dock-toggle {
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(41, 39, 37, 0.14);
+  color: #292725;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.canvas3d-dock-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(41, 39, 37, 0.14);
+  box-shadow: var(--shadow-sm);
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  height: 30px;
+  padding-inline: 0.55rem;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #4b4244;
+  white-space: nowrap;
+  transition: background-color 140ms, color 140ms;
+}
+
+.dock-btn:hover {
+  background-color: #f5e8e8;
+  color: #292725;
+}
+
+.dock-btn.active {
+  background-color: #713d4c;
+  color: #ffffff;
+}
+
+.dock-btn.active-sage {
+  background-color: #697b68;
+  color: #ffffff;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 16px;
+  background-color: rgba(41, 39, 37, 0.14);
+  margin-inline: 0.15rem;
+}
+
+/* Left Controls Pane */
+.studio-controls-pane {
+  order: 2;
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 1120px) {
+  .studio-controls-pane {
+    order: 1;
+    border-bottom: 0;
+    max-height: calc(100vh - var(--header-h) - 82px);
+  }
+}
+
+.studio-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  padding: 0.45rem;
+  background-color: var(--bg-page);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.studio-tab-btn {
+  padding: 0.62rem 0.25rem;
+  border-radius: var(--radius-xs);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: all var(--t-fast) var(--ease-editorial);
+}
+
+.studio-tab-btn.active {
+  background-color: var(--color-rose);
+  color: var(--color-white);
+}
+
+.studio-controls-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.studio-flower-card {
+  padding: 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.studio-flower-card.selected {
+  border-color: var(--border-accent);
+  background-color: var(--bg-tint);
+}
+
+.studio-flower-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.studio-flower-top h3 {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.studio-option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: all var(--t-fast) var(--ease-editorial);
+}
+
+.studio-option-btn.active {
+  border-color: var(--color-rose);
+  background-color: var(--bg-tint);
+}
+
+.studio-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.studio-check-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+}
+
+.studio-check-row:hover {
+  background-color: var(--bg-page);
+}
+
+.note-preview-card {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* Right Summary Pane */
+.studio-summary-pane {
+  order: 3;
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 1120px) {
+  .studio-summary-pane {
+    max-height: calc(100vh - var(--header-h) - 82px);
+  }
+}
+
+.studio-summary-scroll {
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.studio-summary-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--border-hairline);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.studio-total-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.studio-total-price {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selected Stems Strip */
+.stem-chips-box {
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stem-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.stem-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Cinematic Bouquet Review Route */
+.review-layout {
+  padding-top: var(--header-h);
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .review-layout {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+}
+
+.review-canvas-pane {
+  height: clamp(420px, 60vh, 560px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 1024px) {
+  .review-canvas-pane {
+    height: calc(100vh - var(--header-h));
+    position: sticky;
+    top: var(--header-h);
+    border-bottom: 0;
+    border-right: 1px solid var(--border-hairline);
+  }
+}
+
+.review-details-pane {
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.spec-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: var(--fs-sm);
+}

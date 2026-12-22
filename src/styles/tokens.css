@@ -1,0 +1,111 @@
+/* ==========================================================================
+   BloomTN Design Tokens — Luxury Editorial Botanical Palette
+   Supports Light (Warm Ivory) & Dark (Botanical Charcoal) Themes
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --color-blush: #f5e8e8;
+  --color-blush-deep: #ebd5d8;
+  --color-ivory: #f7f3eb;
+  --color-ivory-soft: #fcfaf6;
+  --color-sage: #697b68;
+  --color-sage-dark: #516250;
+  --color-sage-soft: #e6ece5;
+  --color-rose: #713d4c;
+  --color-rose-dark: #582c39;
+  --color-rose-light: #965b6c;
+  --color-white: #ffffff;
+  --color-charcoal: #292725;
+
+  /* Semantic Surface Tokens (Light Mode Default) */
+  --bg-page: #f7f3eb;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #efe8dd;
+  --bg-tint: #f5e8e8;
+  --bg-header-scrolled: rgba(247, 243, 235, 0.86);
+  --bg-footer: #231f1e;
+  --bg-overlay: rgba(26, 20, 22, 0.56);
+
+  /* Text Tokens */
+  --text-primary: #292725;
+  --text-secondary: #5c5350;
+  --text-muted: #7b716d;
+  --text-inverse: #f7f3eb;
+  --text-inverse-muted: rgba(247, 243, 235, 0.72);
+  --text-accent: #713d4c;
+
+  /* Borders & Hairlines */
+  --border-hairline: rgba(41, 39, 37, 0.1);
+  --border-strong: rgba(41, 39, 37, 0.22);
+  --border-accent: rgba(113, 61, 76, 0.35);
+
+  /* Shadows */
+  --shadow-xs: 0 2px 8px rgba(41, 39, 37, 0.05);
+  --shadow-sm: 0 8px 28px rgba(41, 39, 37, 0.07);
+  --shadow-md: 0 20px 56px rgba(41, 39, 37, 0.11);
+  --shadow-lg: 0 32px 80px rgba(41, 39, 37, 0.16);
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Fluid Type Scale */
+  --fs-display: clamp(2.85rem, 6.2vw, 5.75rem);
+  --fs-h1: clamp(2.4rem, 4.8vw, 4.25rem);
+  --fs-h2: clamp(1.9rem, 3.6vw, 3.25rem);
+  --fs-h3: clamp(1.35rem, 2.2vw, 1.85rem);
+  --fs-h4: clamp(1.1rem, 1.4vw, 1.3rem);
+  --fs-body-lg: clamp(1rem, 1.15vw, 1.125rem);
+  --fs-body: 0.96rem;
+  --fs-sm: 0.85rem;
+  --fs-xs: 0.76rem;
+
+  /* Spacing & Layout */
+  --header-h: 68px;
+  --container-max: 1380px;
+  --container-wide: 1520px;
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --section-py: clamp(4rem, 7.5vw, 7.5rem);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --t-fast: 160ms;
+  --t-base: 280ms;
+  --t-slow: 600ms;
+}
+
+[data-theme="dark"] {
+  --bg-page: #1b1918;
+  --bg-elevated: #242120;
+  --bg-subtle: #2d2928;
+  --bg-tint: #2f2326;
+  --bg-header-scrolled: rgba(27, 25, 24, 0.88);
+  --bg-footer: #141211;
+  --bg-overlay: rgba(8, 6, 7, 0.72);
+
+  --text-primary: #f5f0e7;
+  --text-secondary: #cdc3ba;
+  --text-muted: #9e938a;
+  --text-inverse: #f7f3eb;
+  --text-inverse-muted: rgba(247, 243, 235, 0.68);
+  --text-accent: #e0a8b7;
+
+  --border-hairline: rgba(245, 240, 231, 0.11);
+  --border-strong: rgba(245, 240, 231, 0.24);
+  --border-accent: rgba(224, 168, 183, 0.36);
+
+  --color-sage-soft: #283128;
+
+  --shadow-xs: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 36px 88px rgba(0, 0, 0, 0.56);
+}
